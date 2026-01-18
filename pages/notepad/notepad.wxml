@@ -1,0 +1,55 @@
+<view class="notepad-page">
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索笔记" value="{{searchText}}" bindinput="inputSearch" />
+    <view class="search-btn" bindtap="searchNotes">搜索</view>
+    <view class="search-clear" wx:if="{{searchText}}" bindtap="clearSearch">×</view>
+  </view>
+  
+  <!-- 笔记列表 -->
+  <block wx:if="{{filteredNotes.length > 0}}">
+    <view class="notes-list">
+      <block wx:for="{{filteredNotes}}" wx:key="id">
+        <view class="note-item" bindtap="viewNote" data-id="{{item.id}}">
+          <view class="note-header">
+            <view class="note-title">{{item.title || '无标题'}}</view>
+            <view class="note-date">{{item.date}}</view>
+          </view>
+          <view class="note-content">{{item.content.substring(0, 50)}}{{item.content.length > 50 ? '...' : ''}}</view>
+          <view class="note-actions">
+            <view class="action-btn edit-btn" bindtap="editNote" data-id="{{item.id}}">编辑</view>
+            <view class="action-btn delete-btn" bindtap="deleteNote" data-id="{{item.id}}">删除</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📝</view>
+    <view class="empty-text">{{searchText ? '没有找到相关笔记' : '暂无笔记'}}</view>
+  </view>
+  
+  <!-- 添加笔记按钮 -->
+  <view class="add-note-btn" bindtap="showNoteModal">
+    + 添加 笔记
+  </view>
+  
+  <!-- 笔记模态框 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideNoteModal"></view>
+  <view class="modal-content" wx:if="{{showModal}}" catchtap="">
+    <view class="modal-header">
+      <view class="modal-title">{{editingNote ? '编辑笔记' : '添加笔记'}}</view>
+      <view class="modal-close" bindtap="hideNoteModal">×</view>
+    </view>
+    <view class="modal-body">
+      <input class="note-input title-input" placeholder="请输入标题" value="{{currentNote.title}}" bindinput="inputTitle" />
+      <textarea class="note-input content-input" placeholder="请输入内容" value="{{currentNote.content}}" bindinput="inputContent" />
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="hideNoteModal">取消</button>
+      <button class="save-btn" bindtap="saveNote">保存</button>
+    </view>
+  </view>
+</view>

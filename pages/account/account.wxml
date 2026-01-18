@@ -1,0 +1,85 @@
+<view class="account-page" bind:scrolltolower="loadMore">
+  <!-- 月份选择器 -->
+  <view class="month-selector" bindtap="showMonthPicker">
+    {{currentMonth}} 月
+    <text class="iconfont icon-down"></text>
+  </view>
+  
+  <!-- 收支信息 -->
+  <view class="balance-info">
+    <view class="balance-item">
+      <text>当月结余:</text>
+      <text>{{balance}}.00</text>
+    </view>
+    <view class="balance-item">
+      <text>当月收入:</text>
+      <text>{{income}}.00</text>
+    </view>
+    <view class="balance-item">
+      <text>当月支出:</text>
+      <text>{{expense}}.00</text>
+    </view>
+  </view>
+  
+  <!-- 分类筛选 -->
+  <block wx:if="{{records.length > 0}}">
+    <view class="category-filter">
+      <view class="filter-title">按类别筛选:</view>
+      <scroll-view scroll-x="true" class="filter-scroll">
+        <view class="filter-item {{selectedCategory === '' ? 'active' : ''}}" bindtap="selectCategory" data-category="">
+          全部
+        </view>
+        <block wx:for="{{categories}}" wx:key="item">
+          <view class="filter-item {{selectedCategory === item ? 'active' : ''}}" bindtap="selectCategory" data-category="{{item}}">
+            {{item}}
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+    
+    <!-- 分类汇总 -->
+    <view class="category-summary" wx:if="{{selectedCategory}}">
+      <view class="summary-title">
+        {{selectedCategory}} 汇总
+      </view>
+      <view class="summary-content">
+        <view class="summary-item">
+          <text>收入:</text>
+          <text class="income-amount">+{{categoryStats.income}}.00</text>
+        </view>
+        <view class="summary-item">
+          <text>支出:</text>
+          <text class="expense-amount">-{{categoryStats.expense}}.00</text>
+        </view>
+        <view class="summary-item">
+          <text>结余:</text>
+          <text>{{categoryStats.balance}}.00</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 明细列表 -->
+    <view class="record-list">
+      <block wx:for="{{filteredRecords}}" wx:key="id">
+        <view class="record-item {{item.type === 'income' ? 'income' : 'expense'}}">
+          <view class="record-header">
+            <view class="record-date">{{item.date}}</view>
+            <view class="record-category">{{item.category}}</view>
+          </view>
+          <view class="record-content">
+            <view class="record-remark">{{item.remark || '无备注'}}</view>
+            <view class="record-amount {{item.type === 'income' ? 'income-amount' : 'expense-amount'}}">
+              {{item.type === 'income' ? '+' : '-'}}{{item.amount}}.00
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">暂无记账</view>
+  </view>
+</view>

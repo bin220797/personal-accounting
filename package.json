@@ -1,0 +1,14 @@
+{
+  "name": "paa",
+  "version": "1.0.0",
+  "description": "这是一个简单的个人记账小助手微信小程序，具有以下功能：",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {}
+}

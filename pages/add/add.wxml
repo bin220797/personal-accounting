@@ -1,0 +1,154 @@
+<view class="record-page">
+  <!-- 收支切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{type === 'expense' ? 'active' : ''}}" bindtap="switchType" data-type="expense">
+      支出
+    </view>
+    <view class="tab-item {{type === 'income' ? 'active' : ''}}" bindtap="switchType" data-type="income">
+      收入
+    </view>
+  </view>
+  
+  <!-- 金额显示 -->
+  <view class="amount-display" bindtap="showAmountInput">
+    {{amount}}.00
+  </view>
+  
+  <!-- 类别选择 -->
+  <view class="category-selector">
+    <view class="category-title">● 选择类别</view>
+    <view class="category-grid">
+      <!-- 收入类别 -->
+      <block wx:if="{{type === 'income'}}">
+        <view class="category-item {{selectedCategory === '工资' ? 'active' : ''}}" bindtap="selectCategory" data-category="工资">
+          <view class="category-icon">💰</view>
+          <view class="category-name">工资</view>
+        </view>
+        <view class="category-item {{selectedCategory === '收红包' ? 'active' : ''}}" bindtap="selectCategory" data-category="收红包">
+          <view class="category-icon">🧧</view>
+          <view class="category-name">收红包</view>
+        </view>
+        <view class="category-item {{selectedCategory === '兼职' ? 'active' : ''}}" bindtap="selectCategory" data-category="兼职">
+          <view class="category-icon">🚚</view>
+          <view class="category-name">兼职</view>
+        </view>
+        <view class="category-item {{selectedCategory === '奖金' ? 'active' : ''}}" bindtap="selectCategory" data-category="奖金">
+          <view class="category-icon">🏆</view>
+          <view class="category-name">奖金</view>
+        </view>
+        <view class="category-item {{selectedCategory === '借入' ? 'active' : ''}}" bindtap="selectCategory" data-category="借入">
+          <view class="category-icon">🏦</view>
+          <view class="category-name">借入</view>
+        </view>
+        <view class="category-item {{selectedCategory === '收款' ? 'active' : ''}}" bindtap="selectCategory" data-category="收款">
+          <view class="category-icon">📊</view>
+          <view class="category-name">收款</view>
+        </view>
+        <view class="category-item {{selectedCategory === '其他' ? 'active' : ''}}" bindtap="selectCategory" data-category="其他">
+          <view class="category-icon">💡</view>
+          <view class="category-name">其他</view>
+        </view>
+      </block>
+      
+      <!-- 支出类别 -->
+      <block wx:else>
+        <view class="category-item {{selectedCategory === '餐饮' ? 'active' : ''}}" bindtap="selectCategory" data-category="餐饮">
+          <view class="category-icon">🍽️</view>
+          <view class="category-name">餐饮</view>
+        </view>
+        <view class="category-item {{selectedCategory === '交通' ? 'active' : ''}}" bindtap="selectCategory" data-category="交通">
+          <view class="category-icon">🚗</view>
+          <view class="category-name">交通</view>
+        </view>
+        <view class="category-item {{selectedCategory === '住房' ? 'active' : ''}}" bindtap="selectCategory" data-category="住房">
+          <view class="category-icon">🏠</view>
+          <view class="category-name">住房</view>
+        </view>
+        <view class="category-item {{selectedCategory === '服饰' ? 'active' : ''}}" bindtap="selectCategory" data-category="服饰">
+          <view class="category-icon">👗</view>
+          <view class="category-name">服饰</view>
+        </view>
+        <view class="category-item {{selectedCategory === '美妆' ? 'active' : ''}}" bindtap="selectCategory" data-category="美妆">
+          <view class="category-icon">💄</view>
+          <view class="category-name">美妆</view>
+        </view>
+        <view class="category-item {{selectedCategory === '日用品' ? 'active' : ''}}" bindtap="selectCategory" data-category="日用品">
+          <view class="category-icon">🛒</view>
+          <view class="category-name">日用品</view>
+        </view>
+        <view class="category-item {{selectedCategory === '发红包' ? 'active' : ''}}" bindtap="selectCategory" data-category="发红包">
+          <view class="category-icon">🎁</view>
+          <view class="category-name">发红包</view>
+        </view>
+        <view class="category-item {{selectedCategory === '医疗' ? 'active' : ''}}" bindtap="selectCategory" data-category="医疗">
+          <view class="category-icon">🏥</view>
+          <view class="category-name">医疗</view>
+        </view>
+        <view class="category-item {{selectedCategory === '话费' ? 'active' : ''}}" bindtap="selectCategory" data-category="话费">
+          <view class="category-icon">📱</view>
+          <view class="category-name">话费</view>
+        </view>
+        <view class="category-item {{selectedCategory === '数码' ? 'active' : ''}}" bindtap="selectCategory" data-category="数码">
+          <view class="category-icon">📷</view>
+          <view class="category-name">数码</view>
+        </view>
+        <view class="category-item {{selectedCategory === '娱乐' ? 'active' : ''}}" bindtap="selectCategory" data-category="娱乐">
+          <view class="category-icon">🎮</view>
+          <view class="category-name">娱乐</view>
+        </view>
+        <view class="category-item {{selectedCategory === '学习' ? 'active' : ''}}" bindtap="selectCategory" data-category="学习">
+          <view class="category-icon">📚</view>
+          <view class="category-name">学习</view>
+        </view>
+        <view class="category-item {{selectedCategory === '运动' ? 'active' : ''}}" bindtap="selectCategory" data-category="运动">
+          <view class="category-icon">🏃</view>
+          <view class="category-name">运动</view>
+        </view>
+        <view class="category-item {{selectedCategory === '宠物' ? 'active' : ''}}" bindtap="selectCategory" data-category="宠物">
+          <view class="category-icon">🐱</view>
+          <view class="category-name">宠物</view>
+        </view>
+        <view class="category-item {{selectedCategory === '借出' ? 'active' : ''}}" bindtap="selectCategory" data-category="借出">
+          <view class="category-icon">💸</view>
+          <view class="category-name">借出</view>
+        </view>
+        <view class="category-item {{selectedCategory === '汽车' ? 'active' : ''}}" bindtap="selectCategory" data-category="汽车">
+          <view class="category-icon">🚙</view>
+          <view class="category-name">汽车</view>
+        </view>
+        <view class="category-item {{selectedCategory === '还款' ? 'active' : ''}}" bindtap="selectCategory" data-category="还款">
+          <view class="category-icon">💳</view>
+          <view class="category-name">还款</view>
+        </view>
+        <view class="category-item {{selectedCategory === '其他' ? 'active' : ''}}" bindtap="selectCategory" data-category="其他">
+          <view class="category-icon">⭐</view>
+          <view class="category-name">其他</view>
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 日期选择 -->
+  <view class="date-selector" bindtap="showDatePicker">
+    <view>日期:</view>
+    <view>{{currentDate}}</view>
+  </view>
+  
+  <!-- 备注输入 -->
+  <view class="remark-input">
+    <view class="remark-title">备注:</view>
+    <textarea class="remark-textarea" placeholder="这里可以填写账单的备注哦" value="{{remark}}" bindinput="inputRemark"></textarea>
+  </view>
+  
+  <!-- 保存按钮 -->
+  <button class="save-btn" bindtap="saveRecord">保存</button>
+  
+  <!-- 金额输入弹窗 -->
+  <view class="amount-modal" wx:if="{{showAmountModal}}">
+    <view class="amount-modal-content">
+      <view class="amount-keyboard">
+        <!-- 键盘内容 -->
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,69 @@
+<view class="mine-page">
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <view class="avatar" bindtap="getUserInfo">
+      <image wx:if="{{userInfo && userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" class="avatar-img"></image>
+      <text wx:else class="avatar-placeholder">👤</text>
+    </view>
+    <view class="user-details">
+      <view class="user-name" bindtap="getUserInfo">
+        {{userInfo && userInfo.nickName ? userInfo.nickName : '点击登录'}}
+      </view>
+      <view class="user-date">{{currentDate}}</view>
+      <view class="login-status" wx:if="{{userInfo}}">
+        已登录
+        <view class="logout-btn" bindtap="logout">登出</view>
+      </view>
+      <view class="user-more" wx:if="{{userInfo}}">
+        <view class="user-detail-item">
+          <text>头像:</text>
+          <text>点击可更换</text>
+        </view>
+        <view class="user-detail-item">
+          <text>昵称:</text>
+          <text>{{userInfo.nickName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 年份选择 -->
+  <view class="year-selector" bindtap="showYearPicker">
+    <view>● 年份</view>
+    <view>{{currentYear}}年 <text class="iconfont icon-right"></text></view>
+  </view>
+  
+  <!-- 年度统计 -->
+  <view class="stat-card">
+    <view class="stat-item">
+      <view class="stat-value">{{yearlyStats.balance}}</view>
+      <view class="stat-label">结余</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{yearlyStats.income}}</view>
+      <view class="stat-label">收入</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{yearlyStats.expense}}</view>
+      <view class="stat-label">支出</view>
+    </view>
+  </view>
+  
+  <!-- 月度收支表 -->
+  <view class="month-table">
+    <view class="table-header">
+      <view class="table-col">月份</view>
+      <view class="table-col">收入</view>
+      <view class="table-col">支出</view>
+      <view class="table-col">结余</view>
+    </view>
+    <block wx:for="{{months}}" wx:key="index">
+      <view class="table-row">
+        <view class="table-col">{{currentYear}}-{{item.month}}</view>
+        <view class="table-col">{{item.income}}</view>
+        <view class="table-col">{{item.expense}}</view>
+        <view class="table-col">{{item.balance}}</view>
+      </view>
+    </block>
+  </view>
+</view>
